@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PitchIt — Where Startups Meet Investors</title>
+    <!-- SF Pro Display Font (using Inter as a fallback/close representation if SF Pro isn't locally installed) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Left Sidebar: Navigation -->
+        <nav class="sidebar-left">
+            <div class="logo">
+                <span class="pitch">Pitch</span><span class="it">It</span>
+            </div>
+
+            <ul class="nav-links">
+                <li class="active"><i class="fa-solid fa-house"></i> For You</li>
+                <li><i class="fa-solid fa-compass"></i> Explore</li>
+                <li><i class="fa-solid fa-users"></i> Network</li>
+                <li><i class="fa-solid fa-message"></i> Messages</li>
+                <li class="investor-tab"><i class="fa-solid fa-chart-line"></i> Investor Dashboard</li>
+                <li><i class="fa-solid fa-user"></i> Profile</li>
+            </ul>
+
+            <button class="btn-primary upload-btn"><i class="fa-solid fa-video"></i> Upload Pitch</button>
+
+            <div class="user-profile-mini">
+                <img src="https://ui-avatars.com/api/?name=Alex+D&background=4f8eff&color=fff" alt="Profile">
+                <div class="user-info">
+                    <h4>Alex Duduchava</h4>
+                    <p>Startup Founder</p>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content: The Pitch Feed (TikTok Style) -->
+        <main class="feed-container">
+
+            <!-- Feed Pitch Categories (Tabs) -->
+            <div class="feed-tabs">
+                <button class="tab-btn active" data-target="elevator">Elevator (30s)</button>
+                <button class="tab-btn" data-target="quick">Quick (1.5-3m)</button>
+                <button class="tab-btn" data-target="full">Full (3-10m)</button>
+            </div>
+
+            <!-- Video Feed Area -->
+            <div class="video-feed" id="video-feed">
+                <!-- Video Item 1 -->
+                <div class="video-container" id="video-1">
+                    <div class="video-wrapper">
+                        <!-- Placeholder for actual video, using a gradient/image for now -->
+                        <div class="video-placeholder valerian-bg">
+                            <i class="fa-solid fa-play play-icon"></i>
+                        </div>
+
+                        <!-- Video Overlays (Bottom Text) -->
+                        <div class="video-info">
+                            <div class="startup-header">
+                                <h3 class="startup-name">NeuroFlow AI <span class="badge verified"><i
+                                            class="fa-solid fa-check"></i></span></h3>
+                                <div class="match-score">95% Match</div>
+                            </div>
+                            <p class="pitch-description">Revolutionizing how doctors diagnose using predictive AI
+                                models. Seeking $500k Seed. 🚀 #AI #HealthTech #Seed</p>
+                            <div class="music-ticker">
+                                <i class="fa-solid fa-music"></i> <span>Original Audio - NeuroFlow</span>
+                            </div>
+                        </div>
+
+                        <!-- Video Side Actions (TikTok Style) -->
+                        <div class="video-actions">
+                            <div class="profile-pic-action">
+                                <img src="https://ui-avatars.com/api/?name=NF&background=00e5c0&color=fff" alt="Logo">
+                                <button class="follow-btn"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                            <button class="action-btn"><i class="fa-solid fa-heart"></i><span>12.4k</span></button>
+                            <button class="action-btn"><i class="fa-solid fa-comment-dots"></i><span>342</span></button>
+                            <button class="action-btn"><i class="fa-solid fa-bookmark"></i><span>1.2k</span></button>
+                            <button class="action-btn"><i class="fa-solid fa-share"></i><span>Share</span></button>
+                            <div class="algorithm-score-circle">
+                                <svg viewBox="0 0 36 36" class="circular-chart teal">
+                                    <path class="circle-bg" d="M18 2.0845
+                                      a 15.9155 15.9155 0 0 1 0 31.831
+                                      a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path class="circle" stroke-dasharray="85, 100" d="M18 2.0845
+                                      a 15.9155 15.9155 0 0 1 0 31.831
+                                      a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <text x="18" y="20.35" class="percentage">8.5</text>
+                                </svg>
+                                <span class="score-label">Alg. Score</span>
+                            </div>
+                        </div>
+
+                        <!-- NEW: In-Video Overlay (Hidden by Default) -->
+                        <div class="info-overlay" id="overlay-1">
+                            <button class="overlay-close-btn"><i class="fa-solid fa-xmark"></i></button>
+                            <div class="info-cards-container">
+                                <!-- Card 1 -->
+                                <div class="info-card active" data-index="0">
+                                    <span class="card-brand">NeuroFlow AI</span>
+                                    <h2>What is NeuroFlow AI?</h2>
+                                    <p>NeuroFlow AI is an AI-driven diagnostics platform connecting doctors and datasets
+                                        instantly based on anomalies, symptoms, and real-time medical
+                                        insights.<br><br>Unlike traditional charting, NeuroFlow eliminates the hassle of
+                                        endless differential diagnoses by providing personalized risk assessments in
+                                        seconds.</p>
+                                    <div class="card-footer">
+                                        <div class="page-indicator">
+                                            <span class="dot active"></span><span class="dot"></span><span
+                                                class="dot"></span>
+                                        </div>
+                                        <button class="next-card-btn">Next <i
+                                                class="fa-solid fa-arrow-right"></i></button>
+                                    </div>
+                                </div>
+                                <!-- Card 2 -->
+                                <div class="info-card" data-index="1">
+                                    <span class="card-brand">NeuroFlow AI</span>
+                                    <h2>Our Benefits</h2>
+                                    <p>NeuroFlow saves triage time by allowing physicians to find relevant predictive
+                                        models instantly while eliminating repetitive test applications with one-click
+                                        automated risk scoring.<br><br>The platform provides real-time market insights,
+                                        helping hospitals stay ahead by identifying trending outbreaks.</p>
+                                    <div class="card-footer">
+                                        <div class="page-indicator">
+                                            <span class="dot"></span><span class="dot active"></span><span
+                                                class="dot"></span>
+                                        </div>
+                                        <button class="next-card-btn">Next <i
+                                                class="fa-solid fa-arrow-right"></i></button>
+                                    </div>
+                                </div>
+                                <!-- Card 3 -->
+                                <div class="info-card" data-index="2">
+                                    <span class="card-brand">NeuroFlow AI</span>
+                                    <h2>Why We Need Funding</h2>
+                                    <p>Our beta already has 2,000+ active doctors proving early traction. The investment
+                                        will be allocated to tech development (50%), marketing (30%), and operations
+                                        (20%).<br><br>We invite investors looking to support a high-growth startup in
+                                        the $120 billion med-tech industry. Let's shape the future together.</p>
+                                    <div class="card-footer">
+                                        <div class="page-indicator">
+                                            <span class="dot"></span><span class="dot"></span><span
+                                                class="dot active"></span>
+                                        </div>
+                                        <button class="start-chat-btn"><i class="fa-solid fa-paper-plane"></i> Message
+                                            Us</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Video Item 2 (Hidden initially in dummy data) -->
+                <!-- Additional videos would load here on scroll -->
+            </div>
+
+        </main>
+
+        <!-- Right Sidebar: Investor & Market Data -->
+        <aside class="sidebar-right">
+
+            <!-- Quick Filters (Investor View) -->
+            <div class="widget filter-widget">
+                <h4>Deal Flow Filters</h4>
+                <div class="filter-chips">
+                    <span class="chip active">Pre-Seed</span>
+                    <span class="chip">Seed</span>
+                    <span class="chip">Series A</span>
+                    <span class="chip">FinTech</span>
+                    <span class="chip">SaaS</span>
+                </div>
+            </div>
+
+            <!-- Trending Startups -->
+            <div class="widget trending-widget">
+                <h4>Trending on PitchIt <i class="fa-solid fa-fire text-accent-4"></i></h4>
+                <div class="trending-list">
+                    <div class="trending-item">
+                        <span class="rank">1</span>
+                        <div class="trend-info">
+                            <h5>EduVR</h5>
+                            <p>EdTech • $250k raised</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="trending-item">
+                        <span class="rank">2</span>
+                        <div class="trend-info">
+                            <h5>GreenChain</h5>
+                            <p>Cleantech • Seeking Lead</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="trending-item">
+                        <span class="rank">3</span>
+                        <div class="trend-info">
+                            <h5>PaySwift</h5>
+                            <p>FinTech • High Engagement</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Investors -->
+            <div class="widget investors-widget">
+                <h4>Top Active Investors</h4>
+                <div class="investor-list">
+                    <div class="user-row">
+                        <img src="https://ui-avatars.com/api/?name=Sarah+J&background=9b5cff&color=fff" alt="Investor">
+                        <div class="user-details">
+                            <h5>Sarah Jenkins</h5>
+                            <p>Angel • 4 deals thi month</p>
+                        </div>
+                        <button class="btn-outline-small">Connect</button>
+                    </div>
+                    <div class="user-row">
+                        <img src="https://ui-avatars.com/api/?name=Tech+Ventures&background=333&color=fff" alt="Fund">
+                        <div class="user-details">
+                            <h5>Nordic VC</h5>
+                            <p>Fund • Seed Stage</p>
+                        </div>
+                        <button class="btn-outline-small">Connect</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="legal-links">
+                <a href="#">About</a> • <a href="#">Terms</a> • <a href="#">Privacy</a><br>
+                <span>© 2026 PitchIt Inc.</span>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Modal: Startup Detailed Profile -->
+    <div id="profile-modal" class="modal-overlay hidden">
+        <div class="modal-content profile-content">
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="profile-header-expanded">
+                <img src="https://ui-avatars.com/api/?name=NF&background=00e5c0&color=fff" alt="Logo"
+                    class="profile-logo-large" id="modal-logo">
+                <div class="profile-title-area">
+                    <h2 id="modal-startup-name">NeuroFlow AI <span class="badge verified"><i
+                                class="fa-solid fa-check"></i></span></h2>
+                    <p class="tagline" id="modal-tagline">Revolutionizing medical diagnostics.</p>
+                    <div class="quick-stats">
+                        <span class="stat-pill"><i class="fa-solid fa-seedling"></i> Seed Stage</span>
+                        <span class="stat-pill"><i class="fa-solid fa-location-dot"></i> Tbilisi, GE</span>
+                    </div>
+                </div>
+                <div class="profile-actions-top">
+                    <button class="btn-primary message-trigger-btn"><i class="fa-solid fa-paper-plane"></i>
+                        Message</button>
+                    <button class="btn-outline-small profile-follow-btn"><i class="fa-solid fa-user-plus"></i>
+                        Follow</button>
+                </div>
+            </div>
+
+            <div class="profile-tabs">
+                <button class="p-tab active" data-target="overview">Overview</button>
+                <button class="p-tab" data-target="team">Team</button>
+                <button class="p-tab" data-target="financials">Financials</button>
+            </div>
+
+            <div class="profile-tab-content active" id="tab-overview">
+                <h3>About the Startup</h3>
+                <p id="modal-desc" class="long-desc">NeuroFlow AI is building the next generation of predictive models
+                    for early-stage diagnostics, combining vast datasets with cutting-edge LLMs to help doctors spot
+                    anomalies faster.</p>
+
+                <h3 class="mt-4">Market Opportunity</h3>
+                <div class="market-grid">
+                    <div class="market-box">
+                        <span class="m-label">TAM</span>
+                        <span class="m-val">$120B</span>
+                    </div>
+                    <div class="market-box">
+                        <span class="m-label">SAM</span>
+                        <span class="m-val">$15B</span>
+                    </div>
+                    <div class="market-box">
+                        <span class="m-label">SOM</span>
+                        <span class="m-val">$500M</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-tab-content hidden" id="tab-team">
+                <h3>Founding Team</h3>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <img src="https://ui-avatars.com/api/?name=MK&background=111&color=fff" alt="CEO">
+                        <h4>Maka K.</h4>
+                        <p>CEO & AI Researcher</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://ui-avatars.com/api/?name=GT&background=333&color=fff" alt="CTO">
+                        <h4>George T.</h4>
+                        <p>CTO (ex-Google)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-tab-content hidden" id="tab-financials">
+                <h3>Funding & Ask</h3>
+                <div class="financials-card">
+                    <div class="fin-row">
+                        <span>Current Stage:</span> <strong>Seed</strong>
+                    </div>
+                    <div class="fin-row">
+                        <span>Raising:</span> <strong class="text-accent-teal">$500,000</strong>
+                    </div>
+                    <div class="fin-row">
+                        <span>Valuation Cap:</span> <strong>$4M (SAFE)</strong>
+                    </div>
+                    <div class="fin-row">
+                        <span>Commitments:</span> <strong>$150,000 (30%)</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Direct Messaging -->
+    <div id="chat-modal" class="modal-overlay hidden">
+        <div class="modal-content chat-content">
+            <div class="chat-header">
+                <div class="chat-user-info">
+                    <img src="https://ui-avatars.com/api/?name=NF&background=00e5c0&color=fff" alt="User">
+                    <div>
+                        <h4 id="chat-title">NeuroFlow AI</h4>
+                        <span class="status-indicator online">Online</span>
+                    </div>
+                </div>
+                <button class="close-chat"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="chat-body" id="chat-body">
+                <div class="chat-message received">
+                    <p>Hi Alex! Thanks for checking out our pitch. Let us know if you have any questions about the Seed
+                        round.</p>
+                    <span class="time">10:42 AM</span>
+                </div>
+                <!-- Dynamic messages go here -->
+            </div>
+
+            <div class="chat-footer">
+                <input type="text" id="chat-input" placeholder="Type a message...">
+                <button class="send-btn" id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
